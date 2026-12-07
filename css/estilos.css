@@ -1,0 +1,290 @@
+/* Kosmos Graphics - hoja de estilos propia (se enlaza DESPUÉS de bootstrap.min.css) */
+
+/* 1. Paleta (4 colores) y fuentes (2) */
+:root {
+  --negro: #111111;
+  --carbon: #2B2B33;
+  --crema: #F5F1E8;
+  --rojo: #780000;
+
+  --fuente-titulos: "Bebas Neue", Impact, sans-serif;
+  --fuente-texto: "Inter", Arial, sans-serif;
+
+  /* Variables de Bootstrap redefinidas con mi paleta */
+  --bs-body-bg: var(--negro);
+  --bs-body-color: var(--crema);
+  --bs-body-font-family: var(--fuente-texto);
+  --bs-link-color: var(--crema);
+  --bs-link-hover-color: var(--crema);
+}
+
+/* 2. Box Model: border-box en todo */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* 3. Selectores de etiqueta */
+body {
+  background-color: var(--negro);
+  color: var(--crema);
+  font-family: var(--fuente-texto);
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--fuente-titulos);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--crema);
+}
+
+h1 { font-size: 3.5rem; margin-bottom: 1rem; }
+h2 { margin-top: 2rem; margin-bottom: 1rem; }
+
+/* El rojo oscuro se lee mal como texto sobre fondo negro,
+   así que los enlaces van en crema y subrayados en rojo */
+a {
+  color: var(--crema);
+  text-decoration: underline;
+  text-decoration-color: var(--rojo);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+a:hover {
+  color: var(--crema);
+  text-decoration-thickness: 4px;
+}
+
+/* 4. Menú fijo: Position sticky */
+#menu-principal {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  background-color: var(--carbon);
+  border-bottom: 3px solid var(--rojo);
+  padding: 0.5rem 0;
+}
+
+#menu-principal .navbar-brand {
+  font-family: var(--fuente-titulos);
+  font-size: 1.6rem;
+  letter-spacing: 0.06em;
+  color: var(--crema);
+  text-decoration: none;
+}
+
+#menu-principal .navbar-brand img {
+  margin-right: 0.5rem;
+}
+
+#menu-principal .nav-link {
+  color: var(--crema);
+  padding: 0.5rem 1rem;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+
+#menu-principal .nav-link:hover,
+#menu-principal .nav-link.active {
+  color: var(--crema);
+  border-bottom-color: var(--rojo);
+}
+
+#menu-principal .navbar-toggler {
+  border: 2px solid var(--rojo);
+}
+
+#menu-principal .navbar-toggler:focus {
+  box-shadow: none;
+  outline: 2px solid var(--crema);
+}
+
+#menu-principal .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23F5F1E8' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* 5. Secciones */
+.seccion {
+  padding: 3rem 0;
+}
+
+#hero {
+  padding: 7rem 0;
+  background: linear-gradient(135deg, var(--carbon), var(--negro));
+  border-bottom: 4px solid var(--rojo);
+}
+
+#hero h1 {
+  font-size: 5rem;
+}
+
+#hero .lead {
+  max-width: 40rem;
+  margin-bottom: 2rem;
+  font-size: 1.5rem;
+}
+
+/* 6. Botones */
+.btn-rojo {
+  background-color: var(--rojo);
+  color: var(--crema);
+  border: 2px solid var(--rojo);
+  padding: 0.6rem 1.4rem;
+  font-weight: 600;
+  border-radius: 0;
+  text-decoration: none;
+}
+
+.btn-rojo:hover {
+  background-color: transparent;
+  color: var(--crema);
+  border-color: var(--crema);
+  text-decoration: none;
+}
+
+.btn-contorno {
+  background-color: transparent;
+  color: var(--crema);
+  border: 2px solid var(--crema);
+  padding: 0.6rem 1.4rem;
+  font-weight: 600;
+  border-radius: 0;
+  text-decoration: none;
+}
+
+.btn-contorno:hover {
+  background-color: var(--crema);
+  color: var(--negro);
+  text-decoration: none;
+}
+
+/* 7. Tarjetas */
+.card {
+  --bs-card-bg: var(--carbon);
+  --bs-card-color: var(--crema);
+  --bs-card-border-color: var(--carbon);
+  --bs-card-border-radius: 0;
+  --bs-card-inner-border-radius: 0;
+  border-width: 2px;
+  margin: 0;
+}
+
+.card:hover {
+  border-color: var(--rojo);
+}
+
+.card-title {
+  color: var(--crema);
+}
+
+.card-img-top {
+  height: 240px;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+.categoria {
+  font-weight: 600;
+  padding-top: 0.5rem;
+  border-top: 2px solid var(--rojo);
+}
+
+/* 8. Position: etiqueta "Nuevo" sobre una tarjeta (relative + absolute) */
+.tarjeta-proyecto {
+  position: relative;
+}
+
+.etiqueta-nuevo {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 2;
+  background-color: var(--rojo);
+  color: var(--crema);
+  font-weight: 600;
+  padding: 0.25rem 0.75rem;
+}
+
+/* 9. Tabla */
+.table {
+  --bs-table-bg: var(--carbon);
+  --bs-table-color: var(--crema);
+  --bs-table-border-color: var(--negro);
+  margin-top: 1rem;
+}
+
+.table thead th {
+  background-color: var(--rojo);
+  color: var(--crema);
+  border-color: var(--rojo);
+}
+
+/* Pseudoclase estructural: filas pares */
+.table tbody tr:nth-child(even) td {
+  background-color: var(--negro);
+}
+
+.table tbody tr:hover td {
+  background-color: var(--rojo);
+}
+
+/* 10. Barra lateral (aside) */
+.datos-rapidos {
+  background-color: var(--carbon);
+  border-left: 4px solid var(--rojo);
+  padding: 1.5rem;
+}
+
+.datos-rapidos h2 {
+  margin-top: 0;
+}
+
+.datos-rapidos li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--negro);
+}
+
+/* Pseudoclase estructural: primer elemento de la lista */
+.datos-rapidos li:first-child {
+  border-top: 1px solid var(--negro);
+}
+
+.datos-rapidos .btn {
+  margin-top: 1rem;
+}
+
+/* 11. Listas, dirección y contacto */
+main ul {
+  padding-left: 1.2rem;
+}
+
+address {
+  line-height: 2;
+}
+
+.horario li:first-child {
+  font-weight: 600;
+}
+
+#mapa {
+  border: 3px solid var(--rojo);
+  width: 100%;
+}
+
+/* 12. Pie de página */
+footer {
+  background-color: var(--carbon);
+  border-top: 3px solid var(--rojo);
+  padding: 2rem 0;
+  margin-top: 3rem;
+}
+
+/* 13. Ajustes para pantallas pequeñas */
+@media (max-width: 767.98px) {
+  h1 { font-size: 2.6rem; }
+  #hero { padding: 4rem 0; }
+  #hero h1 { font-size: 3.4rem; }
+}
